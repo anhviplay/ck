@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <script src="../js/jquery-3.7.1.js"></script>
+    <script src="../bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+    <style>
+        .section h1{
+            font-size: 35px;
+            font-weight: 400;;
+        }
+        .modal-footer .btn.btn.btn-primary{
+            background-color: green !important;
+        }
+        input,select{
+            width: 100%;
+        }
+        .hinhAnh{
+            padding-top: 7px;   
+        }
+        .hocPhi{
+            border: 1px solid #000;
+            height: 35px;
+            background-color: rgba(234, 233, 233, 0.522)
+
+        }
+
+        label.error{
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+    <script>
+
+
+    $(document).ready(function(){
+        $('.khoaHoc').change(function(){
+            const giaTri = $(this).val() ? $(this).val().trim() : '';
+            if (giaTri === "2 tuan") {
+                $('.hocPhi').text('5000000');
+            } else if (giaTri === "4 tuan") {
+                $('.hocPhi').text('6000000');
+            } else if (giaTri === "6 tuan") {
+                $('.hocPhi').text('9000000');
+            } else {
+                $('.hocPhi').text('');
+            }
+        }).trigger('change');
+        $('#luu').click(function(){
+            let check = true;
+            // lấy giá trị và trim
+            const hoVaTen = $('.hoTen').val() ? $('.hoTen').val().trim() : '';
+            const soDT = $('.soDienThoai').val() ? $('.soDienThoai').val().trim() : '';
+            const ngaySinh = $('.ngaySinh').val();
+            const diaChi = $('.diaChi').val() ? $('.diaChi').val().trim() : '';
+            const khoaHoc = $('#kh').val() ? $('#kh').val().trim() : '';
+            const hocPhi = $('.hocPhi').text().trim();
+            const hinhAnh = $('.hinhAnh').val() ? $('.hinhAnh').val() : '';
+
+            // reset lỗi
+            $('.hoTen').next('label.error').text('*');
+            $('.soDienThoai').next('label.error').text('*');
+            $('.ngaySinh').next('label.error').text('*');
+            $('.diaChi').next('label.error').text('*');
+            $('#kh').next('label.error').text('*');
+
+            // validate Họ và tên
+            if (!hoVaTen) {
+                check = false;
+                $('.hoTen').next('label.error').text('Vui lòng nhập họ và tên');
+                $('.hoTen').focus();
+            } else {
+                const parts = hoVaTen.split(/\s+/).filter(Boolean);
+                if (parts.length < 2) {
+                    check = false;
+                    $('.hoTen').next('label.error').text('Họ tên phải có ít nhất 2 từ');
+                    $('.hoTen').focus();
+                }
+            }
+
+            // validate SĐT (123-12345678)
+            const pattern_sdt = /^\d{3}-\d{8}$/;
+            if (!pattern_sdt.test(soDT)) {
+                check = false;
+                $('.soDienThoai').next('label.error').text('Nhập theo định dạng 123-12345678');
+                $('.soDienThoai').focus();
+            }
+
+            // validate ngày sinh
+            if (!ngaySinh) {
+                check = false;
+                $('.ngaySinh').next('label.error').text('Vui lòng chọn ngày sinh');
+            } else {
+                const dob = new Date(ngaySinh);
+                const today = new Date();
+                const age = Math.floor((today - dob) / (365.25 * 24 * 3600 * 1000));
+                if (!(age > 15 && age < 18)) {
+                    check = false;
+                    $('.ngaySinh').next('label.error').text('Tuổi phải >15 và <18');
+                }
+            }
+
+            // validate khóa học
+            if (!khoaHoc) {
+                check = false;
+                $('#kh').next('label.error').text('Vui lòng chọn khóa học');
+            }
+
+            if (!check) {
+                return;
+            }
+
+            // append into table tbody and compute index
+            const idx = $('table tbody tr').length + 1;
+            const $tr = $(`
+                <tr>
+                    <td>${idx}</td>
+                    <td>${hoVaTen}</td>
+                    <td>${soDT}</td>
+                    <td>${ngaySinh}</td>
+                    <td>${diaChi}</td>
+                    <td>${khoaHoc}</td>
+                    <td>${hocPhi}</td>
+                </tr>
+            `);
+            $('table tbody').append($tr);
+
+            // reset form
+            $('.hoTen, .soDienThoai, .ngaySinh, .diaChi, .hinhAnh').val('');
+            $('#kh').val('').trigger('change');
+            $('.hocPhi').text('');
+            $('.hoTen').next('label.error').text('*');
+
+            // đóng modal
+            const modalEl = document.getElementById('modalId');
+            const modalInst = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+            modalInst.hide();
+            alert('Lưu thành công');
+        });
+
+    });
+    </script>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- header-->
+        <div class="row header"></div>
+        <div class="col-12">
+            <img class="w-100" src="../IMG/WIN_20250806_00_36_22_Pro.jpg" alt="">
+        </div>
+        <div class="row menu">
+            <nav
+                class="navbar navbar-expand-sm navbar-light bg-light"
+            >
+                <div class="container">
+                    <button
+                        class="navbar-toggler d-lg-none"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapsibleNavId"
+                        aria-controls="collapsibleNavId"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="collapsibleNavId">
+                        <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                            <li class="nav-item me-3">
+                                <a class="text-primary nav-link " href="#" aria-current="page"
+                                    >Trang chu
+                                    <span class="visually-hidden">(current)</span></a
+                                >
+                            </li>
+                            <li class="nav-item ">
+                                <button
+                                    type="button"
+                                    class="border-0 nav-link bg-light text-primary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalId"
+                            >
+                            Dang Ky
+                            </button>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+            </nav>
+            
+        </div>
+        <div class="row section">
+            <h1 class="text-center">List Of Member</h1>
+
+            <div class="col-12">
+                <div
+                    class="table-responsive"
+                >
+                    <table
+                        class="table "
+                    >
+                        <thead>
+                            <tr>
+                                <th >Stt</th>
+                                <th >Ho va ten</th>
+                                <th>SDT</th>
+                                <th>ngay sinh</th>
+                                <th>dia chi</th>
+                                <th>khoa hoc</th>
+                                <th>hoc phi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <!-- Modal trigger button -->
+  
+    
+    <!-- Modal Body -->
+    <!-- if you want to close by clicking outside the modal, delete the last endpoint:data-bs-backdrop and data-bs-keyboard -->
+    <div
+        class="modal fade"
+        id="modalId"
+        tabindex="-1"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false"
+        
+        role="dialog"
+        aria-labelledby="modalTitleId"
+        aria-hidden="true"
+    >
+        <div
+            class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg"
+            role="document"
+        >
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitleId">
+                        Thong tin hoc vien
+                    </h5>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-4 mb-2 text-left">
+                                <label for="ten">Ho va ten</label></div>
+                            <div class="col-8"><input type="text" class="hoTen" id="ten">
+                            <label class="error">*</label>
+                            </div>
+                            
+                            <div class="col-4 mb-2 text-left"><label for="sdt">so dien thoai</label></div>
+                            <div class="col-8"><input type="text"
+                                class="soDienThoai" id="sdt">
+                            <label class="error">*</label>
+                            </div>
+                            <div class="col-4 mb-2 text-left"><label for="ns">Ngay sinh</label></div>
+                            <div class="col-8"><input type="date" class="ngaySinh" id="ns">
+                            <label class="error">*</label>
+                            </div>
+                            <div class="col-4 mb-2 text-left"><label for="dc">Dia chi</label></div>
+                            <div class="col-8"><input type="text" class="diaChi" id="dc">
+                            <label class="error">*</label>
+                            </div>
+                            <div class="col-4 mb-2 text-left"><label for="kh">Bạn muốn tham gia khóa học</label></div>
+                            <div class="col-8"> <select class="khoaHoc" id="kh">
+                                <option value="">-- Chọn khóa học --</option>
+                                <option value="2 tuan">2 tuan</option>
+                                <option value="4 tuan">4 tuan</option>
+                                <option value="6 tuan">6 tuan</option>
+                            </select>
+                            <label class="error">*</label>
+                            </div>
+                            <div class="col-4 mb-2 text-left"><label for="hp">Học phí</label></div>
+                            <div class="col-8"><div class="hocPhi">5.000.000 đ</div></div>
+                            <div class="col-4 mb-2 text-left"><label for="ha">anh dai dien</label></div>
+                            <div class="col-8"><input type="file" class="hinhAnh" id="ha">
+                            <label class="error">*</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="w-100 btn btn-primary" id="luu">Luu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Optional: Place to the bottom of scripts -->
+
+    
+</body>
+</html>
