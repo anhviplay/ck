@@ -29,9 +29,9 @@ C. Chỉ Docker
 D. Chỉ Linux kernel
 
 ### Câu 2
-Cặp cơ sở dữ liệu nào được nêu trong phần prerequisite?
+Đánh giá tên biến
 
-A. MS-SQL Server và MongoDB  
+A. Troubleshoot/debug và train/support  
 B. Redis và Cassandra  
 C. Oracle và SQLite  
 D. Firebase và MariaDB
@@ -1114,3 +1114,665 @@ D. Chạy `npm clone` -> không cần package.json
 - [ ] Biết `package.json`, `npm --version` và `npm init`.
 - [ ] Phân biệt REST API và RESTful API, URI, separation of concerns và sáu REST constraints.
 - [ ] Nhớ bài UserRole: `username`, `role`, file JSON `data.db`, CRUD và SOA.
+
+---
+
+# Phần J. Ngân hàng nâng cao: câu tình huống và đọc đoạn lệnh
+
+> Phần này luyện cách suy luận từ nội dung slide. Với các trang chỉ có tiêu đề/hình minh họa mà không có mã nguồn đọc được, không suy diễn thêm cú pháp ngoài tài liệu.
+
+### Câu 121
+Một người sửa `server.js`, chạy `git add server.js`, nhưng chưa chạy commit. Thay đổi đang ở đâu?
+
+A. Remote repository  
+B. Staging area  
+C. Chỉ browser history  
+D. Đã thành snapshot trong commit
+
+### Câu 122
+Sau khi đã commit thay đổi vào local repository, muốn đưa branch và dữ liệu lên GitHub thì dùng lệnh nào?
+
+A. `git diff`  
+B. `git status`  
+C. `git push`  
+D. `git add`
+
+### Câu 123
+Một thành viên muốn lấy repository từ remote về máy để bắt đầu làm việc. Lệnh phù hợp nhất là gì?
+
+A. `git clone url [dir]`  
+B. `git commit`  
+C. `git branch`  
+D. `git diff`
+
+### Câu 124
+Trạng thái nào mô tả đúng ý nghĩa của `HEAD` trong slide?
+
+A. Tên server GitHub  
+B. File đang nằm trong staging area  
+C. Current version trong working directory  
+D. URI của HTTP request
+
+### Câu 125
+Một nhóm muốn tiếp tục phát triển release mới nhưng vẫn giữ release cũ. Khái niệm Git nào hỗ trợ trực tiếp mục tiêu này?
+
+A. Cache  
+B. Branch  
+C. MIME type  
+D. Callback
+
+### Câu 126
+Lệnh nào chỉ xem trạng thái file, không được slide mô tả là lệnh ghi snapshot?
+
+A. `git status`  
+B. `git commit`  
+C. `git push`  
+D. `git add`
+
+### Câu 127
+Theo mô hình repository trong slide, commit mới thường tạo thêm điều gì?
+
+A. Một snapshot mới của toàn bộ file  
+B. Một HTTP port mới  
+C. Một NPM package mới  
+D. Một response body bắt buộc
+
+### Câu 128
+Một client gửi request để lấy dữ liệu của resource và không muốn thay đổi trạng thái server. Method nào phù hợp nhất?
+
+A. DELETE  
+B. POST  
+C. GET  
+D. PUT
+
+### Câu 129
+Trong request sau, đâu là request line?
+
+```http
+GET /users?role=admin HTTP/1.1
+Accept: application/json
+```
+
+A. `Accept: application/json`  
+B. `GET /users?role=admin HTTP/1.1`  
+C. `application/json`  
+D. `role=admin`
+
+### Câu 130
+Trong cùng request ở câu 129, `Accept: application/json` thuộc phần nào?
+
+A. Request header  
+B. Request body  
+C. Status line  
+D. Git commit
+
+### Câu 131
+Đoạn nào thể hiện dữ liệu được gửi trong body thay vì gắn vào URL?
+
+A. `GET /users?role=admin`  
+B. `HEAD /users/1`  
+C. `POST /users` kèm JSON bên dưới  
+D. `OPTIONS /users`
+
+### Câu 132
+Response có status line, headers và body. Thành phần nào có thể không xuất hiện?
+
+A. Status line  
+B. Headers  
+C. Body  
+D. HTTP version trong status line
+
+### Câu 133
+Đọc response sau:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<html>...</html>
+```
+
+Status code và body lần lượt là gì?
+
+A. `200`; `<html>...</html>`  
+B. `text/html`; `200 OK`  
+C. `HTTP/1.1`; `Content-Type`  
+D. `OK`; `HTTP/1.1`
+
+### Câu 134
+Theo ví dụ trong slide, response có status code `401` nên được hiểu thế nào?
+
+A. Request thành công  
+B. Request thất bại/không được cấp quyền  
+C. Resource vừa được tạo  
+D. Response không có headers
+
+### Câu 135
+Muốn kiểm tra headers trước khi tải nội dung resource, chọn method nào?
+
+A. POST  
+B. PUT  
+C. HEAD  
+D. DELETE
+
+### Câu 136
+Muốn biết server/resource hỗ trợ những HTTP methods và headers nào, chọn method nào?
+
+A. GET  
+B. OPTIONS  
+C. PATCH  
+D. POST
+
+### Câu 137
+Request nào thể hiện cập nhật một phần resource?
+
+A. `PATCH /api/users/123` với chỉ trường `email`  
+B. `GET /api/users/123`  
+C. `HEAD /api/users/123`  
+D. `OPTIONS /api/users`
+
+### Câu 138
+Theo ví dụ PUT trong slide, vì sao body chứa cả `name` và `email`?
+
+A. PUT thường gửi toàn bộ updated resource representation  
+B. PUT chỉ được phép gửi headers  
+C. PUT luôn là thao tác đọc  
+D. PUT dùng để hỏi options
+
+### Câu 139
+Điều gì xảy ra theo mô tả slide nếu resource chưa tồn tại và client dùng PUT với dữ liệu phù hợp?
+
+A. PUT có thể tạo resource mới  
+B. PUT chỉ trả headers  
+C. PUT luôn xóa server  
+D. PUT biến thành Git commit
+
+### Câu 140
+Vì sao lặp lại DELETE trên cùng resource có thể có cùng hiệu ứng như một lần?
+
+A. DELETE là cacheable  
+B. DELETE là idempotent  
+C. DELETE là media independent  
+D. DELETE là callback
+
+### Câu 141
+Phát biểu nào đúng về HTTP/2.0 theo slide?
+
+A. Các browser hiện đại trong slide hỗ trợ HTTP/2.0 và client có thể gửi nhiều query cùng lúc  
+B. HTTP/2.0 hoàn toàn obsolete  
+C. HTTP/2.0 chỉ có một request cho mọi TCP connection  
+D. HTTP/2.0 không có response
+
+### Câu 142
+Nếu dữ liệu của request là hình ảnh hoặc JSON, điều kiện nào liên quan đến đặc tính Media Independent?
+
+A. Client và server phải chỉ rõ format bằng MIME types  
+B. Phải lưu dữ liệu vào GitHub  
+C. Phải dùng method HEAD  
+D. Phải tạo branch mới
+
+### Câu 143
+Một response đã được lưu để dùng lại nhằm cải thiện hiệu năng. Đây là ví dụ của đặc tính nào?
+
+A. Branching  
+B. Caching support  
+C. Staging  
+D. Code on Demand
+
+**Đáp án 121-143:** 121B, 122C, 123A, 124C, 125B, 126A, 127A, 128C, 129B, 130A, 131C, 132C, 133A, 134B, 135C, 136B, 137A, 138A, 139A, 140B, 141A, 142A, 143B.
+
+**Giải thích nhanh:** `add` đưa thay đổi vào staging area, `commit` ghi snapshot, `push` đưa dữ liệu lên remote. Trong HTTP, request có line/header/body; response có status line/header và body tùy chọn. GET đọc, POST gửi dữ liệu, PUT xử lý representation đầy đủ, PATCH sửa một phần, DELETE xóa, HEAD chỉ lấy headers và OPTIONS hỏi khả năng hỗ trợ.
+
+### Câu 144
+Trong Node.js, câu nào đúng nhất khi so sánh JavaScript và Event Loop?
+
+A. JavaScript có một call stack; Event Loop điều phối callback và asynchronous operations  
+B. JavaScript có nhiều call stack; Event Loop chỉ lưu file  
+C. JavaScript không tuần tự; Event Loop chỉ quản lý Git  
+D. JavaScript không hỗ trợ I/O
+
+### Câu 145
+Một thao tác system I/O đang chờ hoàn tất. Theo slide, Node.js có thể làm gì để tránh blocking?
+
+A. Offload duties cho system kernel khi có thể  
+B. Xóa thao tác I/O  
+C. Đưa thao tác vào remote repository  
+D. Đổi I/O thành CSS
+
+### Câu 146
+Trong mô hình callback, callback được gọi vào thời điểm nào?
+
+A. Theo thứ tự thực thi do cơ chế bất đồng bộ/Event Loop điều phối  
+B. Luôn trước khi thao tác chính bắt đầu  
+C. Chỉ sau khi chạy `git push`  
+D. Chỉ khi có status code 401
+
+### Câu 147
+Nhận định nào tránh hiểu sai về Node.js?
+
+A. Single-threaded không đồng nghĩa với không thể xử lý concurrent operations  
+B. Single-threaded nghĩa là không thể xử lý I/O  
+C. Event Loop tạo nhiều JavaScript call stack cho mọi callback  
+D. Mọi thao tác đều blocking
+
+### Câu 148
+Để khởi tạo `package.json`, người học cần đứng ở đâu khi chạy lệnh theo slide?
+
+A. Trong project directory  
+B. Trong browser history  
+C. Trong remote repository bắt buộc  
+D. Trong HTTP body
+
+### Câu 149
+Sau khi chạy `npm init`, người dùng cần làm gì theo hướng dẫn?
+
+A. Trả lời các prompts để khởi tạo  
+B. Chạy ngay `git diff`  
+C. Xóa package.json  
+D. Gửi POST bắt buộc
+
+### Câu 150
+Mối quan hệ nào đúng giữa NPM và package?
+
+A. NPM cung cấp kho package/module online và CLI quản lý dependency; package có thể gồm JS files và manifest  
+B. NPM là một HTTP status code  
+C. Package chỉ là một Git branch  
+D. NPM chỉ dùng để xem browser history
+
+### Câu 151
+RESTful API nhận diện từng resource bằng gì?
+
+A. URI duy nhất  
+B. Một call stack  
+C. Một staging area  
+D. Một NPM version
+
+### Câu 152
+Một API chỉ dùng GET, POST nhưng không thực hiện đầy đủ mọi REST constraint. Theo cách phân biệt trong slide, gọi mô tả nào phù hợp hơn?
+
+A. REST API  
+B. Chắc chắn là RESTful API đầy đủ  
+C. Git repository  
+D. Node package
+
+### Câu 153
+Một API tuân theo Stateless, Client-Server, Uniform Interface, Cacheable, Layered System và Code on Demand. Đây là mô tả của gì?
+
+A. RESTful API  
+B. Working directory  
+C. HTTP body  
+D. Local branch
+
+### Câu 154
+Trong sáu constraint được slide liệt kê, mục nào KHÔNG thuộc danh sách?
+
+A. Client-Server  
+B. Layered System  
+C. Uniform Interface  
+D. Version Control
+
+### Câu 155
+Tách client và server để mỗi phía tiến hóa độc lập là ví dụ của nguyên tắc nào?
+
+A. Separation of Concerns  
+B. Git clone  
+C. HTTP status line  
+D. NPM initialization
+
+### Câu 156
+Với entity `UserRole(username: string, role: string)`, request JSON nào phù hợp nhất để tạo một bản ghi mới theo bài tập?
+
+A. `{"username":"anna","role":"admin"}` gửi bằng POST  
+B. `{"method":"GET"}` gửi bằng DELETE  
+C. `{"role":"admin"}` gửi bằng HEAD để tạo  
+D. Không gửi body nào bằng OPTIONS
+
+### Câu 157
+Nếu UserAccount của bài tập được lưu trong `data.db`, định dạng dữ liệu cần chú ý là gì?
+
+A. JSON-formatted  
+B. HTTP status-formatted  
+C. Git branch-formatted  
+D. CSS-formatted
+
+### Câu 158
+Thao tác nào đại diện cho chữ U trong CRUD theo cách dùng HTTP method ở các slide?
+
+A. PUT hoặc PATCH để cập nhật  
+B. GET để xóa  
+C. POST để đọc duy nhất  
+D. HEAD để tạo
+
+### Câu 159
+Trong bài UserRole, vì sao cần File System Interaction?
+
+A. Vì dữ liệu được mô tả là lưu trong file `data.db`  
+B. Vì Git bắt buộc dùng file này  
+C. Vì HTTP không có body  
+D. Vì NPM không có package
+
+### Câu 160
+Bộ công cụ/nội dung nào được liệt kê trực tiếp trong objectives slide 07?
+
+A. Node.js HTTP Modules, Postman, File System Interaction, SOA User-Role CRUD và Axios  
+B. Chỉ Git branch và GitHub fork  
+C. Chỉ CSS, HTML và SQL  
+D. Chỉ HTTP/2.0 và browser history
+
+**Đáp án 144-160:** 144A, 145A, 146A, 147A, 148A, 149A, 150A, 151A, 152A, 153A, 154D, 155A, 156A, 157A, 158A, 159A, 160A.
+
+**Giải thích nhanh:** JavaScript chạy tuần tự trên một call stack, còn Event Loop điều phối asynchronous operations, system I/O và callbacks. `npm init` chạy trong project directory và khởi tạo `package.json`. RESTful API dùng URI, HTTP methods, separation of concerns và sáu constraint. Bài UserRole dùng `username`, `role`, file JSON `data.db`, CRUD và SOA.
+
+## Câu tự luận ngắn để kiểm tra mức hiểu
+
+1. Trình bày luồng `working directory -> local repository -> remote repository`. Từ khóa: sửa file, staging/commit, push.
+2. Phân biệt `git add`, `git commit`, `git pull` và `git push`. Từ khóa: staging, snapshot, fetch/merge, remote.
+3. Nêu ba thành phần của HTTP request. Từ khóa: request line, headers, body.
+4. Nêu các thành phần của HTTP response và cho biết body có bắt buộc không. Từ khóa: status line, headers, optional body.
+5. Chọn method cho bốn thao tác CRUD UserRole. Từ khóa: GET đọc, POST tạo, PUT/PATCH cập nhật, DELETE xóa.
+6. Giải thích vì sao Node.js có thể xử lý non-blocking I/O dù JavaScript single-threaded. Từ khóa: call stack, Event Loop, system kernel.
+7. Nêu sáu REST constraints trong slide. Từ khóa: Stateless, Client-Server, Uniform Interface, Cacheable, Layered System, Code on Demand.
+8. Mô tả bài UserRole Management. Từ khóa: username/role string, `data.db`, JSON, CRUD, SOA.
+
+## Ma trận tự chấm
+
+| Mức | Cần làm được | Câu nên đạt |
+|---|---|---|
+| Nhận biết | Nhớ định nghĩa, tên lệnh, method và thành phần message | 1-20, 28-48, 51-73 |
+| Thông hiểu | Phân biệt khái niệm gần nhau và giải thích mục đích | 74-96, 108-120 |
+| Vận dụng | Đọc request/lệnh, chọn thao tác cho CRUD và Git | 49-50, 89-96, 121-160 |
+| Tự trình bày | Tự giải thích luồng và kiến trúc bằng lời | Câu tự luận 1-8 |
+
+### Mức điểm gợi ý
+
+- **0-40%:** Học lại bảng thuật ngữ và sơ đồ Git/HTTP trước khi làm tiếp.
+- **41-70%:** Đã nhớ nền tảng; tập trung các cặp dễ nhầm GET/POST, PUT/PATCH, pull/push.
+- **71-90%:** Có thể giải thích phần lớn tình huống; luyện thêm câu tự luận và đọc request.
+- **91-100%:** Có thể tự mô tả bài UserRole từ entity, file dữ liệu, CRUD đến SOA.
+
+---
+
+# Phần L. Trọng tâm có khả năng xuất hiện trong giữa kỳ
+
+## 1. Nhóm câu hỏi cần học thuộc và hiểu bản chất
+
+### Câu 161
+HTTP là giao thức gì và được dùng để làm gì?
+
+A. Giao thức tầng ứng dụng dùng trao đổi dữ liệu giữa client và server trên Web  
+B. Hệ quản trị cơ sở dữ liệu dùng lưu UserRole  
+C. Hệ thống quản lý phiên bản dùng lưu commit  
+D. Công cụ quản lý package Node.js
+
+### Câu 162
+Port TCP mặc định của HTTP được nêu trong slide là gì?
+
+A. 443  
+B. 80  
+C. 22  
+D. 3000
+
+### Câu 163
+Hãy chọn tập đặc điểm đúng của HTTP theo slide.
+
+A. Stateful, luôn mở kết nối, chỉ truyền HTML  
+B. Stateless, connectionless, media independent và hỗ trợ caching  
+C. Single-threaded, callback và staging  
+D. Branch, commit, push và pull
+
+### Câu 164
+Vì sao HTTP được gọi là stateless?
+
+A. Mỗi request được xử lý như request mới; trạng thái không tự được ghi nhớ nếu không dùng cookies, tokens hoặc sessions  
+B. Server lưu mọi request vĩnh viễn  
+C. Client không thể gửi request thứ hai  
+D. Mọi response đều bị xóa
+
+### Câu 165
+Một HTTP request thường gồm những thành phần chính nào?
+
+A. Request line, request headers và request message body  
+B. Status line, response headers và response body  
+C. Commit, branch và HEAD  
+D. Package, module và dependency
+
+### Câu 166
+Một HTTP response thường gồm những thành phần nào?
+
+A. Request line, request headers và request body  
+B. Status line, response headers và response body tùy chọn  
+C. Working directory, local repository và remote repository  
+D. URI, callback và NPM version
+
+### Câu 167
+Phân biệt đúng nhất GET và POST là gì?
+
+A. GET thường lấy dữ liệu, tham số có thể nằm trong URL; POST gửi dữ liệu trong request body và thường có side effect  
+B. GET xóa resource, POST chỉ lấy headers  
+C. GET luôn gửi body, POST luôn gửi dữ liệu trong URL  
+D. GET và POST không khác nhau
+
+### Câu 168
+Phân biệt PUT và PATCH theo nội dung slide.
+
+A. PUT thường gửi toàn bộ representation; PATCH áp dụng thay đổi một phần  
+B. PUT chỉ đọc headers; PATCH xóa resource  
+C. PUT dùng cho Git; PATCH dùng cho NPM  
+D. Hai method chỉ khác tên
+
+### Câu 169
+HEAD và OPTIONS lần lượt dùng cho mục đích nào?
+
+A. HEAD lấy headers; OPTIONS xác định các method và headers được hỗ trợ  
+B. HEAD tạo resource; OPTIONS xóa resource  
+C. HEAD cập nhật toàn bộ; OPTIONS cập nhật một phần  
+D. HEAD đẩy code; OPTIONS kéo code
+
+### Câu 170
+Ý nghĩa của status code `200` và `401` trong ví dụ slide là gì?
+
+A. `200` thành công; `401` thể hiện request thất bại/không được cấp quyền  
+B. `200` xóa thành công; `401` tạo resource  
+C. `200` là request body; `401` là response header  
+D. Cả hai đều chỉ phiên bản HTTP
+
+### Câu 171
+Vì sao DELETE được gọi là idempotent theo slide?
+
+A. Gửi lặp lại có cùng hiệu ứng như gửi một lần  
+B. Gửi lặp lại tạo thêm resource  
+C. DELETE không tạo side effect  
+D. DELETE chỉ lấy dữ liệu
+
+### Câu 172
+Nêu đúng vai trò của VCS.
+
+A. Theo dõi, quản lý và phân phối các revision của code  
+B. Chỉ chạy asynchronous I/O  
+C. Chỉ định MIME type  
+D. Chỉ gửi HTTP response
+
+### Câu 173
+Ba lợi ích Backup, Branch và Collaborate của version control lần lượt là gì?
+
+A. Hoàn tác/tham chiếu bản cũ; giữ release cũ khi làm release mới; làm việc song song với đồng đội  
+B. Tạo API; tạo package; tạo callback  
+C. Cache response; gửi body; lấy headers  
+D. Tạo user; xóa user; sửa role
+
+### Câu 174
+Mô tả nào đúng về commit?
+
+A. Commit là snapshot của toàn bộ file tại một thời điểm và có hash làm commit ID  
+B. Commit là file JSON lưu UserAccount  
+C. Commit là HTTP request gửi lên server  
+D. Commit là một callback của Node.js
+
+### Câu 175
+Trình tự nào mô tả đúng một thay đổi đi từ file đến commit và remote?
+
+A. Sửa file -> `git add` -> `git commit` -> `git push`  
+B. `git push` -> `git commit` -> sửa file -> `git add`  
+C. `git diff` -> `npm init` -> `git clone` -> `git pull`  
+D. `git status` -> xóa file -> `git push` -> `git init`
+
+### Câu 176
+Phân biệt `git pull` và `git push`.
+
+A. `pull` fetch từ remote và cố gắng merge; `push` đẩy branch và dữ liệu lên remote  
+B. `pull` đưa file vào staging; `push` ghi local snapshot  
+C. `pull` tạo package.json; `push` chạy callback  
+D. Hai lệnh đều chỉ xem trạng thái file
+
+### Câu 177
+JavaScript và Node.js Event Loop được mô tả thế nào?
+
+A. JavaScript thực thi tuần tự trên một call stack; Event Loop điều phối asynchronous operations, system I/O và callbacks  
+B. JavaScript luôn có nhiều call stack; Event Loop chỉ quản lý Git  
+C. JavaScript không có call stack; Event Loop chỉ chạy CSS  
+D. Node.js không thể xử lý concurrent operations
+
+### Câu 178
+Node.js có thể thực hiện non-blocking I/O dù JavaScript single-threaded nhờ đâu?
+
+A. Offload duties cho system kernel khi có thể và để Event Loop điều phối tiếp  
+B. Tạo một repository cho mỗi I/O  
+C. Đưa mọi I/O vào browser history  
+D. Biến I/O thành một HTTP status code
+
+### Câu 179
+NPM và `package.json` có quan hệ gì?
+
+A. NPM là kho package/module và CLI quản lý dependency; `package.json` chỉ định properties của package/project  
+B. NPM là một status code; `package.json` là một Git branch  
+C. NPM chỉ dùng để tạo HTTP response  
+D. `package.json` thay thế Event Loop
+
+### Câu 180
+Lệnh nào khởi tạo `package.json` theo slide?
+
+A. `npm init`  
+B. `npm clone`  
+C. `git package`  
+D. `node init-http`
+
+### Câu 181
+RESTful API có những đặc điểm nào trong slide?
+
+A. Tuân theo sáu REST constraints, dùng HTTP methods thích hợp, nhận diện resource bằng URI và tách client/server  
+B. Chỉ dùng POST và không có URI  
+C. Không dùng HTTP  
+D. Chỉ lưu commit trong local repository
+
+### Câu 182
+Sáu REST architectural constraints được liệt kê là gì?
+
+A. Stateless, Client-Server, Uniform Interface, Cacheable, Layered System, Code on Demand  
+B. GET, POST, PUT, DELETE, HEAD, PATCH  
+C. Add, commit, push, pull, clone, diff  
+D. HTML, CSS, JS, SQL, JSON, NPM
+
+### Câu 183
+URI có vai trò gì trong RESTful API?
+
+A. Nhận diện duy nhất một resource để client có thể truy cập và thao tác  
+B. Lưu toàn bộ callback  
+C. Ghi snapshot Git  
+D. Khởi tạo `package.json`
+
+### Câu 184
+Bài UserRole Management trong slide yêu cầu những gì?
+
+A. CRUD cho entity có `username: string`, `role: string`, lưu UserAccount trong JSON `data.db` và thiết kế theo SOA  
+B. Chỉ hiển thị HTML và không lưu dữ liệu  
+C. Chỉ tạo Git branch  
+D. Chỉ kiểm tra HTTP/2.0
+
+**Đáp án phần L:** 161B, 162B, 163B, 164A, 165A, 166B, 167A, 168A, 169A, 170A, 171A, 172A, 173A, 174A, 175A, 176A, 177A, 178A, 179A, 180A, 181A, 182A, 183A, 184A.
+
+## 2. Câu hỏi mở giữa kỳ kèm đáp án gợi ý
+
+### Câu mở 1: HTTP và mô hình client-server
+**Đề:** Trình bày HTTP là gì, client và server trao đổi với nhau như thế nào. Nêu port mặc định và ít nhất ba đặc điểm của HTTP.
+
+**Đáp án gợi ý:** HTTP là Hypertext Transfer Protocol, một giao thức tầng ứng dụng dựa trên TCP/IP để truyền dữ liệu giữa client và server trên Web. Client gửi request, server xử lý và trả response. Port TCP mặc định là 80. Các đặc điểm có thể nêu: stateless, connectionless, media independent và caching support. Stateless có thể dùng cookies, tokens hoặc sessions để bổ sung việc duy trì trạng thái.
+
+**Thang điểm gợi ý 1,0 điểm:** định nghĩa và tầng ứng dụng 0,2; client/request và server/response 0,3; port 80 0,1; nêu đúng ba đặc điểm 0,3; giải thích rõ một đặc điểm 0,1.
+
+### Câu mở 2: Cấu trúc HTTP request/response
+**Đề:** So sánh cấu trúc HTTP request và HTTP response. Giải thích vai trò của line, headers và body.
+
+**Đáp án gợi ý:** Request gồm request line, request headers và request message body. Request line cho biết method/resource; headers chứa thông tin bổ sung; body có thể chứa dữ liệu gửi lên server. Response gồm status line, headers và body tùy chọn. Status line chứa HTTP version, status code và mô tả ngắn; headers chứa thông tin như server hoặc content type; body chứa nội dung trả về như HTML hoặc dữ liệu nhị phân.
+
+**Thang điểm gợi ý 1,0 điểm:** nêu đúng ba phần của request 0,3; nêu đúng ba phần của response 0,3; giải thích status line 0,2; giải thích headers/body 0,2.
+
+### Câu mở 3: HTTP methods
+**Đề:** Trình bày mục đích của GET, POST, PUT, PATCH, DELETE, HEAD và OPTIONS. Cho mỗi method một tình huống ngắn.
+
+**Đáp án gợi ý:** GET lấy dữ liệu; POST gửi dữ liệu trong body và thường tạo hoặc gây side effect; PUT gửi representation đầy đủ để tạo/cập nhật; PATCH cập nhật một phần; DELETE xóa resource và là idempotent theo slide; HEAD lấy headers không lấy dữ liệu thực tế; OPTIONS hỏi các method/header mà resource hỗ trợ. Ví dụ có thể dùng `/api/users/123` như các đoạn minh họa trong slide.
+
+**Thang điểm gợi ý 1,5 điểm:** mỗi method đúng mục đích 0,15 x 7 = 1,05; nêu đúng khác biệt PUT/PATCH 0,2; nêu đúng DELETE idempotent 0,15; tình huống phù hợp 0,1.
+
+### Câu mở 4: Phân tích đoạn HTTP
+**Đề:** Phân tích đoạn sau và giải thích nó làm gì:
+
+```http
+PATCH /api/users/123
+Content-Type: application/json
+{
+  "email": "newemail@example.com"
+}
+```
+
+**Đáp án gợi ý:** Đây là request dùng PATCH đến resource user có id 123. Header `Content-Type` cho biết dữ liệu trong body có định dạng JSON. Body chỉ chứa trường `email`, vì vậy theo slide đây là cập nhật một phần resource, không phải gửi toàn bộ representation như PUT.
+
+**Thang điểm gợi ý 1,0 điểm:** xác định PATCH 0,2; xác định URI/user 123 0,2; giải thích header 0,2; đọc đúng JSON body 0,2; phân biệt partial update với PUT 0,2.
+
+### Câu mở 5: Git workflow
+**Đề:** Mô tả quy trình từ lúc sửa file trong working directory đến lúc chia sẻ thay đổi trên remote repository. Giải thích vai trò của `git add`, `git commit` và `git push`.
+
+**Đáp án gợi ý:** Người dùng sửa file trong working directory, chạy `git add files` để đưa nội dung vào staging area, chạy `git commit` để ghi snapshot của staging area vào local repository, sau đó chạy `git push` để đẩy branch và dữ liệu lên remote repository như GitHub. `git status` dùng xem trạng thái; `git diff` dùng xem khác biệt của phần đã sửa/staged theo mô tả slide.
+
+**Thang điểm gợi ý 1,0 điểm:** đúng ba khu vực repository 0,2; đúng thứ tự 0,3; giải thích `add` 0,15; `commit` 0,15; `push` 0,15; nêu một lệnh kiểm tra 0,05.
+
+### Câu mở 6: Event Loop
+**Đề:** Giải thích vì sao Node.js có thể xử lý asynchronous operations và non-blocking I/O dù JavaScript là single-threaded.
+
+**Đáp án gợi ý:** JavaScript thực thi tuần tự trên một call stack. Trong Node.js, Event Loop là cơ chế điều phối asynchronous operations, system I/O và thứ tự callback. Khi có thể, công việc được offload cho system kernel. Sau đó Event Loop điều phối callback khi công việc phù hợp để tiếp tục, giúp xử lý concurrent operations và mô phỏng hành vi multi-threaded thông qua môi trường chạy.
+
+**Thang điểm gợi ý 1,0 điểm:** single-threaded/call stack 0,2; Event Loop 0,3; system I/O/offload 0,2; callback 0,2; concurrent operations 0,1.
+
+### Câu mở 7: RESTful API
+**Đề:** REST API và RESTful API khác nhau thế nào theo slide? Trình bày sáu REST constraints.
+
+**Đáp án gợi ý:** REST API có thể theo nhiều nguyên tắc REST và dùng HTTP methods nhưng không nhất thiết thực hiện đầy đủ mọi constraint. RESTful API có các đặc trưng của REST architecture và tuân theo sáu constraint: Stateless, Client-Server, Uniform Interface, Cacheable, Layered System và Code on Demand. RESTful API dùng method phù hợp, URI để nhận diện resource và tách client/server.
+
+**Thang điểm gợi ý 1,0 điểm:** phân biệt REST/RESTful 0,3; kể đúng sáu constraint 0,4; URI và HTTP methods 0,15; separation of concerns 0,15.
+
+### Câu mở 8: UserRole Management
+**Đề:** Thiết kế mô tả ngắn cho hệ thống UserRole Management đúng theo slide 07.
+
+**Đáp án gợi ý:** Entity UserRole có `username: string` và `role: string`. UserAccount data được lưu trong file JSON tên `data.db`. Hệ thống phải thực hiện CRUD operations và được thiết kế theo Service-Oriented Architecture. Có thể dùng Node.js HTTP Module để nhận request, File System Interaction để làm việc với file dữ liệu, Postman để kiểm tra request/API và Axios là một nội dung được nêu trong objectives.
+
+**Thang điểm gợi ý 1,0 điểm:** entity/kiểu dữ liệu 0,2; file và định dạng 0,2; CRUD 0,2; SOA 0,2; nêu đúng công cụ/nội dung slide 0,2.
+
+## 3. Đề mô phỏng giữa kỳ
+
+### Phần 1: Trắc nghiệm 4 điểm
+
+Chọn 8 câu bất kỳ trong nhóm câu 161-184, mỗi câu 0,5 điểm. Ưu tiên tự làm mà không nhìn đáp án.
+
+### Phần 2: Tự luận 6 điểm
+
+1. **HTTP (1,5 điểm):** Trình bày request/response và phân biệt GET với POST.
+2. **HTTP methods (1,5 điểm):** Chọn method và giải thích cho các thao tác: lấy user, tạo UserRole, cập nhật riêng email, xóa user.
+3. **Git (1,0 điểm):** Viết và giải thích chuỗi lệnh từ sửa file đến push lên remote.
+4. **Node.js (1,0 điểm):** Giải thích call stack, Event Loop, callback và non-blocking I/O.
+5. **REST/UserRole (1,0 điểm):** Nêu sáu REST constraints và mô tả entity/file/kiến trúc của bài UserRole.
+
+### Đáp án khung cho đề mô phỏng
+
+- Lấy user: GET; tạo UserRole: POST; cập nhật riêng email: PATCH; xóa user: DELETE.
+- Chuỗi Git: sửa file -> `git add` -> `git commit` -> `git push`.
+- Node.js: một call stack; Event Loop điều phối asynchronous operations/callback; I/O có thể được offload cho system kernel.
+- UserRole: `username: string`, `role: string`, JSON `data.db`, CRUD, SOA.
